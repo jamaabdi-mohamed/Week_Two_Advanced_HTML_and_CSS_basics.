@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week Two : Advanced HTML and CSS basics</title>
+  <style>
+body { font-family: Verdana, sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; background: #f5f8f7; color: #17302b; }
+header { display: flex; align-items: center; gap: 12px; }
+section, details { margin-bottom: 24px; }
+.expenses-section { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, .expenses-section td { border: 1px solid #9bb5ae; padding: 10px; text-align: left; } /* descendant */
+th { background: #0f6b5c; color: #fff; }
+tbody tr:nth-child(even) { background: #dcebe6; } /* position pseudo-class */
+tbody tr:hover { background: #ffe9a8; }
+.add-expense-section > form { display: grid; gap: 8px; } /* direct child */
+input:not([type="submit"]), select { padding: 8px; border: 1px solid #9bb5ae; } /* negation */
+input:focus, select:focus { outline: 3px solid #e0a100; } /* focus */
+button { padding: 10px; background: #0f6b5c; color: #fff; border: 0; cursor: pointer; }
+iframe { max-width: 100%; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iNCIgeT0iMTIiIHdpZHRoPSI1NiIgaGVpZ2h0PSI0MiIgcng9IjgiIGZpbGw9IiMwZjZiNWMiLz48cmVjdCB4PSIzNiIgeT0iMjUiIHdpZHRoPSIyNCIgaGVpZ2h0PSIxNiIgcng9IjQiIGZpbGw9IiNlMGExMDAiLz48Y2lyY2xlIGN4PSI0NCIgY3k9IjMzIiByPSIzIiBmaWxsPSIjZmZmIi8+PC9zdmc+Cg==" alt="Budget Tracker wallet logo" width="56">
+    <h1>Budget Tracker</h1>
+  </header>
+
+  <main>
+    <h2>Week Two : Advanced HTML and CSS basics</h2>
+    <details>
+      <summary>How to use this tracker</summary>
+      <p>Enter an expense name, amount, category and date in the form. The table lists your expenses. The Add Expense button will start working in Week 7.</p>
+    </details>
+
+    <section class="add-expense-section">
+      <h2>Add an expense</h2>
+      <form id="expense-form">
+        <label for="expense-name">Name</label>
+        <input type="text" id="expense-name" name="expense-name">
+
+        <label for="expense-amount">Amount (KES)</label>
+        <input type="number" id="expense-amount" name="expense-amount" min="0">
+
+        <label for="expense-category">Category</label>
+        <select id="expense-category" name="expense-category">
+          <option>Food</option>
+          <option>Transport</option>
+          <option>Rent</option>
+          <option>Entertainment</option>
+          <option>Other</option>
+        </select>
+
+        <label for="expense-date">Date</label>
+        <input type="date" id="expense-date" name="expense-date">
+
+        <button type="button" id="add-expense-button">Add Expense</button>
+      </form>
+    </section>
+
+    <section class="expenses-section">
+      <h2>Expenses</h2>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Amount (KES)</th><th>Category</th><th>Date</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Groceries</td><td>1,500</td><td>Food</td><td>2026-12-01</td></tr>
+          <tr><td>Bus fare</td><td>200</td><td>Transport</td><td>2026-12-03</td></tr>
+          <tr><td>House rent</td><td>6,000</td><td>Rent</td><td>2026-12-05</td></tr>
+          <tr><td>Football match</td><td>100</td><td>Entertainment</td><td>2026-12-12</td></tr>
+          <tr><td>Phone data</td><td>500</td><td>Other</td><td>2026-12-15</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Budgeting tips</h2>
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/pZDxU74V924" title="Budgeting tips video" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </section>
+  </main>
+</body>
+</html>
